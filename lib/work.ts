@@ -119,37 +119,38 @@ export const projects: Project[] = [
     slug: "handwork",
     name: "Handwork",
     label: "Independent product",
-    role: "Runtime and interface",
+    role: "Creator and developer",
     status: "Publicly available",
     live: { label: "Website", urls: ["https://handwork.sh"] },
     summary:
-      "An independent software product built end to end, from the runtime underneath to the interface people work in.",
+      "An AI coding agent for the terminal and desktop, with a phone companion for following sessions and reviewing changes.",
     cta: "See the project",
     pattern: "grid",
-    theme: { bg: "#b9b1a4", tone: "dark" },
+    theme: { bg: "#1a253b", tone: "light" },
     screens: [
-      { src: "/work/handwork-cli-1.webp", alt: "A real Handwork session: it inspects the bug, edits one line, and the tests pass.", width: 2200, height: 1440 },
-      { src: "/work/handwork-cli-2.webp", alt: "Handwork: an AI coding agent for your terminal and desktop.", width: 2400, height: 1500 },
-      { src: "/work/handwork-cli-3.webp", alt: "The Handwork docs: install, connect a model provider, and start a first task.", width: 2400, height: 1500 },
+      { src: "/work/handwork-cli-1.webp", alt: "The redesigned Handwork homepage uses a woven blue backdrop and offers desktop downloads and the CLI install command.", width: 2400, height: 1500 },
+      { src: "/work/handwork-cli-2.webp", alt: "The Handwork app showcase shows a desktop session next to its code diff, with the phone companion alongside.", width: 2400, height: 1500 },
+      { src: "/work/handwork-cli-3.webp", alt: "The Handwork quick start shows how to install the CLI, connect a model provider, and choose permissions.", width: 2400, height: 1500 },
+      { src: "/work/handwork-benchmarks.webp", alt: "The Handwork benchmarks page compares coding agents on completion, time, token use, and peak memory for a selected task.", width: 2400, height: 1500 },
     ],
-    headline: "Engineering depth, from runtime to interface.",
+    headline: "One coding agent across terminal, desktop, and phone.",
     sections: [
       {
         title: "Overview",
         body: [
-          "Handwork is an independent software product. It is a substantial build, and it is where much of my deeper engineering work happens.",
+          "Handwork connects the model you choose to a codebase. It can read and edit files, run tests, and show a diff for review. The phone companion lets you follow an active session and inspect its changes away from your desk.",
         ],
       },
       {
         title: "My role",
         body: [
-          "I am responsible for Handwork’s runtime and its interface: the systems that make it work and the experience people use to work with it.",
+          "I built Handwork’s agent runtime and terminal interface in Zig. I redesigned the site to show how a task moves from reading the code to reviewing the change, with examples from the terminal, desktop, and phone.",
         ],
       },
       {
-        title: "What it demonstrates",
+        title: "Setup and benchmarks",
         body: [
-          "Clients benefit from a studio that understands what happens beneath the screen. Handwork shows the ability to design and sustain a substantial software product, not only its surface.",
+          "The setup guide covers installation, model providers, permissions, and the first task. The benchmarks page lets readers compare individual tasks and inspect the reports and raw data, including failed attempts.",
         ],
       },
     ],
