@@ -6,8 +6,8 @@ export type Project = {
   label: string;
   role: string;
   status: string;
-  /** A public link shown with the case study facts. */
-  live?: { href: string; label: string };
+  /** Public websites shown with the case study facts. */
+  live?: { label: string; urls: string[] };
   summary: string;
   cta: string;
   pattern: PatternKind;
@@ -21,97 +21,44 @@ export type Project = {
 };
 
 // Case studies stay factual: role and status are shown exactly as they stand today.
-// Client workspace screens are taken from the live demo at demo.moirel.com (fictional data).
 export const projects: Project[] = [
-  {
-    slug: "client-workspace",
-    name: "Client workspace",
-    label: "Studio-built tool",
-    role: "Product design and development",
-    status: "In use for studio engagements",
-    live: { href: "https://demo.moirel.com", label: "Live demo" },
-    summary:
-      "A shared place for requests, progress, approvals, and files. Built to make the next step of a project easier to understand.",
-    cta: "See the workspace",
-    pattern: "rings",
-    theme: { bg: "#d9481f", tone: "light" },
-    screens: [
-      { src: "/work/portal-home.webp", alt: "Home: what needs the client next, the state of each project, and Connor’s latest update.", width: 2400, height: 1500 },
-      { src: "/work/portal-project.webp", alt: "A project overview: everything waiting on the client, the current phase, and the target launch.", width: 2400, height: 1500 },
-      { src: "/work/portal-review.webp", alt: "A design review: the homepage preview beside its version history, comments, and the approval decision.", width: 2400, height: 1500 },
-      { src: "/work/portal-request.webp", alt: "A request for extra work: the estimate, its effect on the timeline, and the conversation that shaped it.", width: 2400, height: 1500 },
-    ],
-    headline: "A clearer place to work together.",
-    sections: [
-      {
-        title: "Overview",
-        body: [
-          "The client workspace gives a project a shared home. Requests, tasks, files, comments, approvals, and updates sit alongside the work they belong to, so a client can participate and understand what needs attention.",
-        ],
-      },
-      {
-        title: "The problem",
-        body: [
-          "A project creates several kinds of information at once: the next request, the current task, the latest file, and a decision waiting for feedback.",
-          "I wanted the client experience to make those relationships understandable and give each action a clear place.",
-        ],
-      },
-      {
-        title: "The approach",
-        body: [
-          "The workspace focuses on the project and the next useful action. A client can request something, provide context, review work, and respond where a decision is needed.",
-          "Comments and approvals stay connected to the item under discussion. Progress updates explain what is happening between those moments.",
-        ],
-      },
-      {
-        title: "How it supports the studio",
-        body: [
-          "The workspace is part of how Moirel intends to run an engagement: a shared place for participation, with direct communication from Connor.",
-          "It also demonstrates the kind of focused business tool the studio can design and develop.",
-        ],
-      },
-    ],
-    closing: {
-      title: "Want a tool that fits your workflow?",
-      body: "Tell me where work gets stuck and who needs to use the system. We can map the important actions before deciding what to build.",
-      cta: "Discuss an application",
-      engagement: "project",
-    },
-  },
   {
     slug: "honestui",
     name: "HonestUI",
     label: "Open-source project",
     role: "Creator and maintainer",
     status: "Open source",
-    live: { href: "https://honestui.com", label: "Website" },
+    live: { label: "Website", urls: ["https://honestui.com"] },
     summary:
-      "A React component library that puts the source in your hands, with interface patterns and documentation designed to work together.",
+      "An open-source React component library with interactive docs for installing, adapting, and theming components.",
     cta: "Explore HonestUI",
     pattern: "lines",
-    theme: { bg: "#161513", tone: "light" },
+    theme: { bg: "#1d49c2", tone: "light" },
     screens: [
-      { src: "/work/honestui-1.webp", alt: "The HonestUI homepage, with components and charts shown in place.", width: 2400, height: 1500 },
-      { src: "/work/honestui-2.webp", alt: "The HonestUI documentation introduction and how each collection is distributed.", width: 2400, height: 1500 },
+      { src: "/work/honestui-1.webp", alt: "The redesigned HonestUI homepage, with a blue hero and an interface preview beside its source code.", width: 2400, height: 1500 },
+      { src: "/work/honestui-2.webp", alt: "The Get Started guide shows the install commands next to a live component preview.", width: 2400, height: 1500 },
+      { src: "/work/honestui-3.webp", alt: "The Theme Studio previews components as you change design tokens.", width: 2400, height: 1500 },
+      { src: "/work/honestui-4.webp", alt: "The HonestUI for Teams demo compares two versions of a bulk-edit screen with a draggable divider.", width: 2400, height: 1500 },
     ],
     headline: "Components you own, documented as a system.",
     sections: [
       {
         title: "Overview",
         body: [
-          "HonestUI is an open-source React component library. Instead of hiding components behind a package boundary, it puts the source in your hands, so a team can read, adapt, and keep what it ships.",
+          "HonestUI is an open-source React component library. A CLI adds component source directly to a project, where teams can read it, adapt it, and maintain it alongside their own code.",
         ],
       },
       {
         title: "My role",
         body: [
-          "I created HonestUI and maintain it: the components, the interface patterns they share, and the documentation that explains how to use them together.",
+          "I created and maintain HonestUI. I redesigned the homepage and documentation to show how the components look in use and how developers can make them their own.",
         ],
       },
       {
-        title: "What it demonstrates",
+        title: "Interactive documentation",
         body: [
-          "Reusable interfaces and component systems are the foundation of consistent product work. HonestUI is where that practice is visible in public, from the API of a single component to the way patterns and documentation reinforce each other.",
+          "The Get Started guide walks through adding a first component in an interactive terminal. Theme Studio lets developers try changes to color, type, spacing, and other tokens against live components.",
+          "The Teams page uses a before-and-after demo to show how an existing product screen can be rebuilt with HonestUI and styled to match a brand.",
         ],
       },
     ],
@@ -125,37 +72,39 @@ export const projects: Project[] = [
   {
     slug: "swipz",
     name: "Swipz",
-    label: "Co-founded product · Early pilot",
+    label: "Co-founded product",
     role: "Co-founder · Technology lead",
-    status: "Early pilot",
+    status: "Diner app in early pilot",
+    live: { label: "Websites", urls: ["https://getswipz.com", "https://restaurants.getswipz.com"] },
     summary:
-      "A restaurant discovery app that helps people choose where to eat. I lead the technology across the app, web experience, and the systems behind them.",
+      "Swipz helps diners choose where to eat and gives restaurants a way to keep their websites and app listings up to date.",
     cta: "See the project",
     pattern: "radial",
-    theme: { bg: "#e4d9c8", tone: "dark" },
+    theme: { bg: "#e5e8ff", tone: "dark" },
     screens: [
-      { src: "/work/swipz-site-1.webp", alt: "Swipz: decide where to eat, one restaurant at a time, with the app shown on a phone.", width: 2400, height: 1500 },
-      { src: "/work/swipz-site-2.webp", alt: "How Swipz works: swipe to browse, double-tap to like, swipe up for details.", width: 2400, height: 1500 },
-      { src: "/work/swipz-site-3.webp", alt: "Less time deciding, more time at the table.", width: 2400, height: 1500 },
+      { src: "/work/swipz-site-1.webp", alt: "The Swipz diner homepage shows an interactive restaurant profile with hours, directions, and menu links.", width: 2400, height: 1500 },
+      { src: "/work/swipz-site-2.webp", alt: "The illustrated How It Works section opens with the familiar problem of deciding where to eat.", width: 2400, height: 1500 },
+      { src: "/work/swipz-site-3.webp", alt: "The Swipz for Restaurants homepage introduces a free website that owners can update from their phone.", width: 2400, height: 1500 },
+      { src: "/work/swipz-site-4.webp", alt: "The restaurant-owner demo shows how one phone update appears on the restaurant website, in Swipz, and in search.", width: 2400, height: 1500 },
     ],
     headline: "Helping people decide where to eat.",
     sections: [
       {
         title: "Overview",
         body: [
-          "Swipz is a restaurant discovery app that helps people choose where to eat. It is currently in an early pilot.",
+          "Swipz helps diners browse nearby restaurants and decide where to eat. The diner app is in an early pilot centered on Kent, Ohio, and the public homepage lets visitors try discovery in the browser.",
         ],
       },
       {
         title: "My role",
         body: [
-          "I co-founded Swipz and lead its technology: the app, the web experience, and the systems that support them.",
+          "I co-founded Swipz and lead its technology across the diner app, the public websites, and the systems that share restaurant data between them.",
         ],
       },
       {
-        title: "What it demonstrates",
+        title: "Swipz for Restaurants",
         body: [
-          "Building a product means connecting several surfaces into one experience. Swipz is end-to-end product development, from the interface someone taps through to the systems that keep it running.",
+          "Restaurants can publish a free website and manage menus, specials, hours, and sold-out items from a phone. The website and the Swipz app use the same restaurant data, so an owner can make an update once.",
         ],
       },
     ],
@@ -172,7 +121,7 @@ export const projects: Project[] = [
     label: "Independent product",
     role: "Runtime and interface",
     status: "Publicly available",
-    live: { href: "https://handwork.sh", label: "Website" },
+    live: { label: "Website", urls: ["https://handwork.sh"] },
     summary:
       "An independent software product built end to end, from the runtime underneath to the interface people work in.",
     cta: "See the project",

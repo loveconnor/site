@@ -61,7 +61,7 @@ const process = [
   },
 ];
 
-const featured = ["client-workspace", "honestui", "swipz"].map(
+const featured = ["honestui", "swipz", "handwork"].map(
   (slug) => projects.find((project) => project.slug === slug)!,
 );
 

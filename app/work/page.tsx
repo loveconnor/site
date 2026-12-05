@@ -61,7 +61,6 @@ export default function WorkPage() {
                 key={project.slug}
                 project={project}
                 index={i}
-                demo
                 className={
                   // First card is wide; a final card left alone in its row goes wide too.
                   i === 0 || (i === projects.length - 1 && i % 2 === 1)

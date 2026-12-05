@@ -56,19 +56,22 @@ async function CaseStudy({ params }: { params: PageProps<"/work/[slug]">["params
           {project.live && (
             <div>
               <dt className="text-[13px] tracking-wider text-ink-3 font-medium">{project.live.label}</dt>
-              <dd className="mt-2 text-[15px]">
-                <a
-                  href={project.live.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-ink"
-                >
-                  <span className="underline decoration-line underline-offset-4 transition-colors group-hover:decoration-ink">
-                    {project.live.href.replace(/^https?:\/\//, "")}
-                  </span>
-                  <span aria-hidden className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+              <dd className="mt-2 grid justify-items-start gap-2 text-[15px]">
+                {project.live.urls.map((url) => (
+                  <a
+                    key={url}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1.5 text-ink"
+                  >
+                    <span className="underline decoration-line underline-offset-4 transition-colors group-hover:decoration-ink">
+                      {url.replace(/^https?:\/\//, "")}
+                    </span>
+                    <span aria-hidden className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                ))}
               </dd>
             </div>
           )}

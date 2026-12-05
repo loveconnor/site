@@ -110,9 +110,3 @@ export function WorkspaceTour() {
     </div>
   );
 }
-
-/** The window on its own, cycling through views; used where the steps aren't shown. */
-export function WorkspaceDemo() {
-  const { view, choose } = useTour();
-  return <WorkspaceWindow view={view} onViewChange={choose} />;
-}
